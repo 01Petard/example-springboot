@@ -1,10 +1,9 @@
 package com.example.service;
 
-import io.swagger.v3.oas.annotations.media.Schema;
+import com.example.model.internal.response.UploadSpeedTestResp;
 import jakarta.servlet.ServletOutputStream;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import lombok.Builder;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -155,37 +154,5 @@ public class NetService {
         }
 
         return request.getRemoteAddr();
-    }
-
-    @Builder
-    @Schema(description = "上传速率测试响应")
-    public static class UploadSpeedTestResp {
-
-        @Schema(description = "文件大小（字节）")
-        private Long fileSizeBytes;
-
-        @Schema(description = "文件大小（MB）")
-        private BigDecimal fileSizeMB;
-
-        @Schema(description = "上传耗时（毫秒）")
-        private Long uploadTimeMs;
-
-        @Schema(description = "上传速率（字节/秒）")
-        private Long uploadSpeedBytesPerSecond;
-
-        @Schema(description = "上传速率（MB/秒）")
-        private BigDecimal uploadSpeedMBPerSecond;
-
-        @Schema(description = "上传速率（Mbps）")
-        private BigDecimal uploadSpeedMbps;
-
-        @Schema(description = "测试时间戳")
-        private Long timestamp;
-
-        @Schema(description = "客户端IP")
-        private String clientIp;
-
-        @Schema(description = "用户代理")
-        private String userAgent;
     }
 }

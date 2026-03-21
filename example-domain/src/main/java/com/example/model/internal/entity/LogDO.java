@@ -17,11 +17,7 @@ import java.time.LocalDateTime;
  */
 @Data
 @TableName("sys_log")
-public class LogDO implements Serializable {
-
-    @Serial
-    private static final long serialVersionUID = 1L;
-
+public class LogDO {
     /**
      * ID
      */

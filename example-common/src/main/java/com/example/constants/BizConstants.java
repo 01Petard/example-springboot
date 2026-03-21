@@ -8,7 +8,7 @@ import java.util.List;
  * @author zexiao.huang
  * @since 2025/04/10
  */
-public class BizConstants {
+public final class BizConstants {
 
     /**
      * 分数类指标

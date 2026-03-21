@@ -32,7 +32,7 @@ public class AppVersionServiceImpl implements AppVersionService {
     private final AppUpgradeMapper appUpgradeMapper;
 
     @Override
-    public AppUpgradeResp checkUpdate(String deviceSn, String deviceMode, String appVersion, String frontendVersion) {
+    public AppUpgradeResp checkUpdate(String deviceSn, String deviceMode, String appVersion) {
         // 检查APP版本升级
         AppUpgradeDO appUpgradeDO = checkAppUpgrade(deviceSn, deviceMode, appVersion);
 

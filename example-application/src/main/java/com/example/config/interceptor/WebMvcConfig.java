@@ -7,6 +7,8 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 /**
  * MVC配置
+ *
+ * @author zexiao.huang
  */
 @Configuration
 @RequiredArgsConstructor

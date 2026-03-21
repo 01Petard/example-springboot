@@ -41,12 +41,10 @@ public class CommonParamsInterceptor implements HandlerInterceptor {
     private static final Map<String, String> HEADER_TO_COMMON_PARAMS = createHeaderToCommonParams();
 
     private static Map<String, String> createHeaderToCommonParams() {
-        Map<String, String> map = new HashMap<>(8);
+        Map<String, String> map = new HashMap<>(6);
         map.put("x-device-sn", "deviceSn");
         map.put("x-device-mode", "deviceMode");
         map.put("x-app-version", "appVersion");
-        map.put("x-frontend-version", "frontendVersion");
-        map.put("x-airdoc-client", "clientNo");
         map.put("x-rom-version", "romVersion");
         map.put("authorization", "authorization");
         map.put("accept-language", "language");

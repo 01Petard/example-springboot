@@ -30,3 +30,5 @@ public class MybatisPlusConfig {
         return new BCryptEncryptor(passwordEncoder);
     }
 }
+
+

@@ -6,7 +6,7 @@ package com.example.constants;
  * @author zexiao.huang
  * @since 2025/04/16
  */
-public class ThirdSystemConstants {
+public final class ThirdSystemConstants {
 
     /**
      * 盘古系统调用鉴权密钥

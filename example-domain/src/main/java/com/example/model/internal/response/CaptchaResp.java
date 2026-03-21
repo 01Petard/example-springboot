@@ -4,9 +4,6 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Builder;
 import lombok.Data;
 
-import java.io.Serial;
-import java.io.Serializable;
-
 /**
  * 验证码信息
  *
@@ -16,11 +13,7 @@ import java.io.Serializable;
 @Data
 @Builder
 @Schema(description = "验证码信息")
-public class CaptchaResp implements Serializable {
-
-    @Serial
-    private static final long serialVersionUID = 1L;
-
+public class CaptchaResp {
     /**
      * 验证码标识
      */

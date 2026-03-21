@@ -4,9 +4,6 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Builder;
 import lombok.Data;
 
-import java.io.Serial;
-import java.io.Serializable;
-
 /**
  * 检测二维码响应
  *
@@ -16,10 +13,7 @@ import java.io.Serializable;
 @Data
 @Builder
 @Schema(description = "检测二维码响应")
-public class RegisterQrcodeResp implements Serializable {
-    @Serial
-    private static final long serialVersionUID = 1L;
-
+public class RegisterQrcodeResp {
     /**
      * 筛查注册二维码url
      */

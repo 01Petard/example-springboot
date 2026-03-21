@@ -19,10 +19,9 @@ public interface AppVersionService {
      * @param deviceSn 设备sn
      * @param deviceMode 设备型号
      * @param appVersion app当前版本号
-     * @param frontendVersion 前端当前版本号
      * @return 升级策略结果
      */
-    AppUpgradeResp checkUpdate(String deviceSn, String deviceMode, String appVersion, String frontendVersion);
+    AppUpgradeResp checkUpdate(String deviceSn, String deviceMode, String appVersion);
 
     /**
      * 下发自定义升级指令

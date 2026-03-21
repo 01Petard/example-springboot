@@ -1,6 +1,6 @@
 package com.example.util;
 
-import com.example.constants.RedisKeyConstant;
+import com.example.constants.RedisKeyConstants;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.BoundSetOperations;
 import org.springframework.data.redis.core.HashOperations;
@@ -39,7 +39,7 @@ public class RedisUtils {
      * @return 业务自增ID
      */
     private Long getIncrementId(String prefix, String dateStr) {
-        String key = RedisKeyConstant.ID_COUNTER + prefix + ":" + dateStr;
+        String key = RedisKeyConstants.ID_COUNTER + prefix + ":" + dateStr;
         // 用setnx保证原子性，只有一个线程能初始化key
         Boolean setnx = redisTemplate.opsForValue().setIfAbsent(key, 1L);
         if (Boolean.TRUE.equals(setnx)) {

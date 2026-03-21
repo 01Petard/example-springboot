@@ -1,6 +1,9 @@
 package com.example.controller;
 
 import cn.dev33.satoken.annotation.SaIgnore;
+import com.baomidou.mybatisplus.core.toolkit.StringUtils;
+import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import com.example.constants.LanguageConstants;
 import com.example.context.CommonParametersHolder;
 import com.example.enums.DisEnableStatusEnum;
 import com.example.mapper.AppUpgradeMapper;
@@ -10,9 +13,9 @@ import com.example.model.internal.entity.GuideVideoDO;
 import com.example.model.internal.request.IssueAppUpgradeReq;
 import com.example.model.internal.response.AppUpgradeResp;
 import com.example.model.internal.response.GuideVideoResp;
+import com.example.model.internal.response.UploadSpeedTestResp;
 import com.example.service.AppVersionService;
 import com.example.service.NetService;
-import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -28,7 +31,6 @@ import top.continew.starter.log.annotation.Log;
 import top.continew.starter.web.model.R;
 
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -47,8 +49,6 @@ import java.util.List;
 public class CommonController {
 
     private final AppVersionService appVersionService;
-    private final GuideVideoMapper guideVideoMapper;
-    private final NetService netService;
     private final AppUpgradeMapper appUpgradeMapper;
 
     @Log(ignore = true)
@@ -59,9 +59,9 @@ public class CommonController {
         String deviceSn = CommonParametersHolder.getContext().getDeviceSn();
         String deviceMode = CommonParametersHolder.getContext().getDeviceMode();
         String appVersion = CommonParametersHolder.getContext().getAppVersion();
-        String frontendVersion = CommonParametersHolder.getContext().getFrontendVersion();
-        return appVersionService.checkUpdate(deviceSn, deviceMode, appVersion, frontendVersion);
+        return appVersionService.checkUpdate(deviceSn, deviceMode, appVersion);
     }
+
 
     @Log(ignore = true)
     @SaIgnore
@@ -81,28 +81,35 @@ public class CommonController {
     }
 
 
+    private final GuideVideoMapper guideVideoMapper;
+
     @Log(ignore = true)
     @SaIgnore
     @Operation(summary = "获取帮助中心的视频", description = "获取帮助中心的视频")
     @GetMapping("/app/guide")
     public List<GuideVideoResp> getGuideVideo() {
-        // 语言匹配 + 启用状态
+        String header_language = CommonParametersHolder.getContext().getLanguage();
+        String language = StringUtils.isNotBlank(header_language)
+                ? header_language : LanguageConstants.DEFAULT;
+        Integer status = DisEnableStatusEnum.ENABLE.getValue();
         List<GuideVideoDO> guideVideoDOList = guideVideoMapper.selectList(
+                // 语言 + 启用
                 Wrappers.lambdaQuery(GuideVideoDO.class)
-                        .eq(GuideVideoDO::getLanguage, CommonParametersHolder.getContext().getLanguage())
-                        .eq(GuideVideoDO::getStatus, DisEnableStatusEnum.ENABLE.getValue())
+                        .eq(GuideVideoDO::getLanguage, language)
+                        .eq(GuideVideoDO::getStatus, status)
                         .orderByAsc(GuideVideoDO::getId)
         );
-        List<GuideVideoResp> vos = new ArrayList<>();
-        for (GuideVideoDO guideVideoDO : guideVideoDOList) {
-            vos.add(GuideVideoResp.builder()
-                    .videoTitle(guideVideoDO.getVideoTitle())
-                    .videoUrl(guideVideoDO.getVideoUrl())
-                    .thumbnailUrl(guideVideoDO.getThumbnailUrl())
-                    .build());
-        }
-        return vos;
+        return guideVideoDOList.stream()
+                .map(guideVideoDO -> GuideVideoResp.builder()
+                        .videoTitle(guideVideoDO.getVideoTitle())
+                        .videoUrl(guideVideoDO.getVideoUrl())
+                        .thumbnailUrl(guideVideoDO.getThumbnailUrl())
+                        .build())
+                .toList();
     }
+
+
+    private final NetService netService;
 
     @Log(ignore = true)
     @SaIgnore
@@ -118,7 +125,7 @@ public class CommonController {
     @SaIgnore
     @Operation(summary = "测试上传速度", description = "测试上传速度，前端上传文件后返回上传速率信息")
     @PostMapping("/speedtest/upload")
-    public NetService.UploadSpeedTestResp uploadSpeedTest(
+    public UploadSpeedTestResp uploadSpeedTest(
             @Parameter(description = "测试文件，建议大小不超过1MB") @RequestParam("file") MultipartFile file,
             HttpServletRequest request
     ) {

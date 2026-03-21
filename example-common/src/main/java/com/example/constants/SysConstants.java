@@ -8,7 +8,7 @@ import java.util.Set;
  * @author zexiao.huang
  * @since 2025/04/10
  */
-public class SysConstants {
+public final class SysConstants {
 
     /**
      * 盘古系统接口成功返回code

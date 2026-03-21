@@ -23,7 +23,7 @@ import org.springframework.web.bind.annotation.RestController;
 import top.continew.starter.log.annotation.Log;
 
 /**
- * 账号
+ * 账号 API
  *
  * @author zexiao.huang
  * @since 2025/04/01
@@ -36,7 +36,6 @@ import top.continew.starter.log.annotation.Log;
 @RequiredArgsConstructor
 @RequestMapping("/account")
 public class AccountController {
-
 
     @Operation(summary = "登出", description = "注销用户的当前登录")
     @Parameter(name = "Authorization", description = "令牌", required = true, example = "Bearer xxxx-xxxx-xxxx-xxxx", in = ParameterIn.HEADER)

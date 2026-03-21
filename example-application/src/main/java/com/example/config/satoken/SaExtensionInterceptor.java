@@ -23,7 +23,8 @@ public class SaExtensionInterceptor extends SaInterceptor {
     @Override
     public boolean preHandle(HttpServletRequest request,
                              HttpServletResponse response,
-                             Object handler) throws Exception {
+                             Object handler
+    ) throws Exception {
         boolean flag = super.preHandle(request, response, handler);
         if (flag && StpUtil.isLogin()) {
             UserContextHolder.getContext();
@@ -35,7 +36,8 @@ public class SaExtensionInterceptor extends SaInterceptor {
     public void afterCompletion(HttpServletRequest request,
                                 HttpServletResponse response,
                                 Object handler,
-                                @Nullable Exception e) throws Exception {
+                                @Nullable Exception e
+    ) throws Exception {
         try {
             super.afterCompletion(request, response, handler, e);
         } finally {

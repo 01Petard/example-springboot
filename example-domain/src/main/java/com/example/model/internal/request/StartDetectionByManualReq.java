@@ -9,7 +9,6 @@ import jakarta.validation.constraints.Past;
 import jakarta.validation.constraints.Pattern;
 import lombok.Data;
 
-import java.io.Serial;
 import java.time.LocalDate;
 
 /**
@@ -21,9 +20,6 @@ import java.time.LocalDate;
 @Data
 @Schema(description = "表单启动检测参数")
 public class StartDetectionByManualReq extends StartDetectionReq {
-
-    @Serial
-    private static final long serialVersionUID = 1L;
 
     /**
      * ID号码

@@ -7,9 +7,6 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
-import java.io.Serial;
-import java.io.Serializable;
-
 /**
  * 开始检测的基类
  *
@@ -22,10 +19,7 @@ import java.io.Serializable;
         @JsonSubTypes.Type(value = StartDetectionByAccessCodeReq.class, name = "access-code"),
         @JsonSubTypes.Type(value = StartDetectionByManualReq.class, name = "manual-entry")})
 @Schema(description = "开始检测的基类参数")
-public class StartDetectionReq implements Serializable {
-
-    @Serial
-    private static final long serialVersionUID = 1L;
+public class StartDetectionReq {
 
     /**
      * 启动模式

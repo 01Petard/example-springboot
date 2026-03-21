@@ -4,9 +4,6 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.io.Serial;
-import java.io.Serializable;
-
 /**
  * 通用参数上下文
  *
@@ -15,18 +12,12 @@ import java.io.Serializable;
  */
 @Data
 @NoArgsConstructor
-public class CommonParametersContext implements Serializable {
-    @Serial
-    private static final long serialVersionUID = 1L;
-
+public class CommonParametersContext {
     @Schema(description = "设备SN")
     private String deviceSn;
 
     @Schema(description = "app版本号")
     private String appVersion;
-
-    @Schema(description = "前端版本号")
-    private String frontendVersion;
 
     @Schema(description = "rom版本号")
     private String romVersion;

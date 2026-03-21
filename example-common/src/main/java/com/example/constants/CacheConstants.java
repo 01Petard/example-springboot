@@ -8,7 +8,7 @@ import top.continew.starter.core.constant.StringConstants;
  * @author zexiao.huang
  * @since 2025/04/10
  */
-public class CacheConstants {
+public final class CacheConstants {
 
     /**
      * 分隔符
@@ -19,6 +19,11 @@ public class CacheConstants {
      * 验证码键前缀
      */
     public static final String CAPTCHA_KEY_PREFIX = "CAPTCHA" + DELIMITER;
+
+    /**
+     * 系统心跳监测
+     */
+    public static final String SYS_HEART_BEAT_MONITORING = "SYS_HEART_BEAT_MONITORING" + DELIMITER;
 
     /**
      * 设备微信登记二维码缓存间前缀

@@ -25,8 +25,8 @@ public class FeignConfig {
     }
 
     // 使用选择性Feign过滤器
-    @Bean
-    public Logger feignLogger() {
-        return new SelectiveFeignLogger();
-    }
+//    @Bean
+//    public Logger feignLogger() {
+//        return new SelectiveFeignLogger();
+//    }
 }

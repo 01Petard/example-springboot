@@ -6,7 +6,7 @@ package com.example.constants;
  * @author zhaoweikang
  * @since 2025/5/14
  */
-public class RegexConstants {
+public final class RegexConstants {
 
     /**
      * 用户名正则（用户名长度为 4-64 个字符，支持大小写字母、数字、下划线，以字母开头）

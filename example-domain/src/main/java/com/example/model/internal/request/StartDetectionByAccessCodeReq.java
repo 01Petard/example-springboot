@@ -4,8 +4,6 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 
-import java.io.Serial;
-
 /**
  * 检测码启动检测参数
  *
@@ -15,9 +13,6 @@ import java.io.Serial;
 @Data
 @Schema(description = "检测码启动检测参数")
 public class StartDetectionByAccessCodeReq extends StartDetectionReq {
-
-    @Serial
-    private static final long serialVersionUID = 1L;
 
     /**
      * 检测码

@@ -5,7 +5,7 @@ package com.example.constants;
  * @author zexiao.huang
  * @since 2025/10/28 17:34
  */
-public class TianyiApiConstants {
+public final class TianyiApiConstants {
 
     /**
      * 第一步：获取accessToken
