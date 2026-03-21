@@ -14,6 +14,7 @@ import com.example.enums.LogStatusEnum;
 import com.example.mapper.LogMapper;
 import com.example.model.internal.entity.LogDO;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpHeaders;
 import org.springframework.scheduling.annotation.Async;
 import top.continew.starter.core.constant.StringConstants;
@@ -36,6 +37,7 @@ import java.util.Set;
  * @author zhaoweikang
  * @since 2025/05/07 17:04
  */
+@Slf4j
 @RequiredArgsConstructor
 public class LogDaoLocalImpl implements LogDao {
 
@@ -45,6 +47,7 @@ public class LogDaoLocalImpl implements LogDao {
     @Async
     @Override
     public void add(LogRecord logRecord) {
+        log.info("开始日志: {}", logRecord);
         LogDO logDO = new LogDO();
         // 设置请求信息
         LogRequest logRequest = logRecord.getRequest();
@@ -62,6 +65,7 @@ public class LogDaoLocalImpl implements LogDao {
         // 设置操作人
         this.setCreateUser(logDO, logRequest, logResponse);
         logMapper.insert(logDO);
+        log.info("已记录日志: {}", logRecord);
     }
 
     /**

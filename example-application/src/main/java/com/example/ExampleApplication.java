@@ -36,7 +36,7 @@ import java.util.TimeZone;
 @Slf4j
 @EnableGlobalResponse
 @EnableCrudRestController
-@EnableMethodCache(basePackages = "com.example.mpd")
+@EnableMethodCache(basePackages = "com.example.**")
 @RestController
 @EnableFeignClients
 @SpringBootApplication

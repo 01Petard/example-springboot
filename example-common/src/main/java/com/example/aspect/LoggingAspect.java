@@ -84,12 +84,12 @@ public class LoggingAspect {
             Object result = pjp.proceed();
 
             // 请求成功结束
-            logRequestSuccess(request, result, response);
+            logRequestSuccess(pjp, request, result, response);
             return result;
 
         } catch (Throwable ex) {
             // 请求失败，记录异常
-            logRequestError(request, ex, response);
+            logRequestError(pjp, request, ex, response);
             if (response != null && response.isCommitted()) {
                 // 响应已提交，不能修改状态码
                 throw ex;
@@ -136,11 +136,11 @@ public class LoggingAspect {
     /**
      * 请求成功结束
      */
-    private void logRequestSuccess(HttpServletRequest request, Object result, HttpServletResponse response) {
+    private void logRequestSuccess(ProceedingJoinPoint pjp, HttpServletRequest request, Object result, HttpServletResponse response) {
         long elapsed = System.currentTimeMillis() - START_TIME.get();
         int status = response != null ? response.getStatus() : -1;
 
-        String callChain = buildCallChain();
+        String callChain = buildCallChain(pjp);
 
         log.info("[] <<< 请求结束: 状态码: {}, 耗时 {} ms, 调用链: {}",
                 status,
@@ -152,7 +152,7 @@ public class LoggingAspect {
     /**
      * 请求异常结束（含调用链 + 异常栈位置）
      */
-    private void logRequestError(HttpServletRequest request, Throwable ex, HttpServletResponse response) {
+    private void logRequestError(ProceedingJoinPoint pjp, HttpServletRequest request, Throwable ex, HttpServletResponse response) {
         long elapsed = System.currentTimeMillis() - START_TIME.get();
         int status = response != null ? response.getStatus() : -1;
 
@@ -161,7 +161,7 @@ public class LoggingAspect {
             status = HttpServletResponse.SC_INTERNAL_SERVER_ERROR;
         }
 
-        String callChain = buildCallChain();
+        String callChain = buildCallChain(pjp);
         String errorLocation = getFirstAppStackTraceElement(ex);
 
         log.error("[] <<< 请求异常: 状态码: {}, 耗时 {} ms, 调用链: {}, 异常原因: {}: {}, 异常位置: {}",
@@ -177,34 +177,70 @@ public class LoggingAspect {
     private final static String LOG_CAPTURED_PACKAGE_NAME = "com.";
 
     /**
-     * 构建调用链（Controller -> Service -> Impl）
+     * 构建调用链（只能获取Controller这一层的参数）
      */
-    private String buildCallChain() {
+    private String buildCallChain(ProceedingJoinPoint pjp) {
         StackTraceElement[] stackTrace = Thread.currentThread().getStackTrace();
 
+        String argsStr = Arrays.stream(pjp.getArgs())
+                .map(this::safeToString)
+                .collect(Collectors.joining(","));
+
+        String methodWithArgs = pjp.getSignature().getDeclaringType().getSimpleName()
+                + "." + pjp.getSignature().getName()
+                + "(" + argsStr + ")";
+
         return Arrays.stream(stackTrace)
-                .filter(el -> el.getClassName().startsWith("com."))
+                .filter(el -> el.getClassName().startsWith(LOG_CAPTURED_PACKAGE_NAME))
                 .filter(el -> !el.getClassName().contains(this.getClass().getName()))
                 .map(el -> {
                     String className = el.getClassName();
 
-                    // 去掉代理类后缀（$$SpringCGLIB$$）
                     int proxyIndex = className.indexOf("$$");
                     if (proxyIndex != -1) {
                         className = className.substring(0, proxyIndex);
                     }
 
-                    // 只保留类名（去包）
                     int lastDot = className.lastIndexOf(".");
                     if (lastDot != -1) {
                         className = className.substring(lastDot + 1);
                     }
 
-                    return "[" + className + "::" + el.getMethodName() + "()]";
+                    String methodName = el.getMethodName();
+
+                    // 只给入口方法加参数
+                    if (methodName.equals(pjp.getSignature().getName())) {
+                        return "[" + methodWithArgs + "]";
+                    }
+
+                    return "[" + className + "." + methodName + "()]";
                 })
                 .distinct()
                 .limit(10)
                 .collect(Collectors.joining(" -> "));
+    }
+
+    /**
+     * 获取请求方法的参数
+     * <p></p>
+     * 同时保证安全输出，避免以下情况：
+     *      1. 参数是对象 → 打印一坨内存地址
+     *      2. 参数是大对象 → 日志爆炸
+     * @param arg  请求入参
+     * @return 参数名
+     */
+    private String safeToString(Object arg) {
+        if (arg == null) {
+            return "null";
+        }
+
+        // 基础类型直接输出
+        if (arg instanceof Number || arg instanceof String || arg instanceof Boolean) {
+            return arg.toString();
+        }
+
+        // 避免打印 HttpServletRequest 等大对象
+        return arg.getClass().getSimpleName();
     }
 
 
@@ -237,7 +273,7 @@ public class LoggingAspect {
                 while ((line = reader.readLine()) != null) {
                     body.append(line);
                 }
-                if (body.length() > 0) {
+                if (!body.isEmpty()) {
                     params.put("body", body.toString());
                 }
             } catch (IOException e) {
@@ -246,8 +282,7 @@ public class LoggingAspect {
         }
         // MultipartFile 文件参数
         for (Object arg : args) {
-            if (arg instanceof MultipartFile) {
-                MultipartFile file = (MultipartFile) arg;
+            if (arg instanceof MultipartFile file) {
                 params.put(file.getName(), file.getOriginalFilename());
             }
         }
