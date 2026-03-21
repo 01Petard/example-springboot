@@ -138,7 +138,7 @@ spring:
     host: smtp.qq.com
     port: 465
     username: 1520394133@qq.com
-    password: huxaevnmvvdyiaea
+    password: 666777888
     properties:
       mail:
         smtp:
