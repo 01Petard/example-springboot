@@ -2,7 +2,7 @@ package com.example.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.example.mapper.AppMapper;
-import com.example.model.entity.AppDO;
+import com.example.model.internal.entity.AppDO;
 import com.example.service.AppService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

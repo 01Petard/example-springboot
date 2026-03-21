@@ -18,7 +18,7 @@ package com.example.config.mybatisplus;
 
 import cn.hutool.core.util.ObjectUtil;
 import com.example.context.UserContextHolder;
-import com.example.model.entity.BaseDO;
+import com.example.model.internal.entity.BaseDO;
 import com.baomidou.mybatisplus.core.handlers.MetaObjectHandler;
 import org.apache.ibatis.reflection.MetaObject;
 

@@ -1,6 +1,6 @@
 package com.example.service;
 
-import com.example.model.entity.AppDO;
+import com.example.model.internal.entity.AppDO;
 import top.continew.starter.data.mp.service.IService;
 
 /**

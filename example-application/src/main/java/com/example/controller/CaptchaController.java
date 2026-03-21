@@ -7,7 +7,7 @@ import cn.hutool.core.util.IdUtil;
 import cn.hutool.core.util.RandomUtil;
 import com.example.config.captcha.CaptchaProperties;
 import com.example.constants.CacheConstants;
-import com.example.model.response.CaptchaResp;
+import com.example.model.internal.response.CaptchaResp;
 import com.wf.captcha.base.Captcha;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;

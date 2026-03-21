@@ -2,7 +2,7 @@ package com.example.service.impl;
 
 import cn.hutool.core.text.CharSequenceUtil;
 import com.example.config.aliyun.AliyunConfigProperties;
-import com.example.model.response.FileTargetResp;
+import com.example.model.internal.response.FileTargetResp;
 import com.example.service.OssFileService;
 import com.aliyun.oss.OSS;
 import com.aliyun.oss.model.ObjectMetadata;

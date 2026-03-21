@@ -12,7 +12,7 @@ import cn.hutool.json.JSONUtil;
 import com.example.constants.SysConstants;
 import com.example.enums.LogStatusEnum;
 import com.example.mapper.LogMapper;
-import com.example.model.entity.LogDO;
+import com.example.model.internal.entity.LogDO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpHeaders;
 import org.springframework.scheduling.annotation.Async;

@@ -40,6 +40,7 @@ public class DemoController {
     private static final DateTimeFormatter LOCAL_TIME_FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
     private static final ZoneId DEFAULT_ZONE = ZoneId.of("Asia/Shanghai");
 
+    @Log(module = "Demo测试")
     @GetMapping("/hello")
     public Map<String, Serializable> hello() {
         log.info("Received /hello request on port {}", port);

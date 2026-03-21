@@ -3,7 +3,7 @@ package com.example.config.satoken.sign;
 import cn.dev33.satoken.secure.SaSecureUtil;
 import cn.dev33.satoken.sign.SaSignTemplate;
 import com.example.enums.DisEnableStatusEnum;
-import com.example.model.entity.AppDO;
+import com.example.model.internal.entity.AppDO;
 import com.example.service.AppService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;

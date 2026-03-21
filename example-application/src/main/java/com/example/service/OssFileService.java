@@ -1,6 +1,6 @@
 package com.example.service;
 
-import com.example.model.response.FileTargetResp;
+import com.example.model.internal.response.FileTargetResp;
 
 import java.io.InputStream;
 import java.util.Map;

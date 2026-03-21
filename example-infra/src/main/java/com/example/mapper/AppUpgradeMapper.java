@@ -1,6 +1,6 @@
 package com.example.mapper;
 
-import com.example.model.entity.AppUpgradeDO;
+import com.example.model.internal.entity.AppUpgradeDO;
 import org.apache.ibatis.annotations.Mapper;
 import top.continew.starter.data.mp.base.BaseMapper;
 

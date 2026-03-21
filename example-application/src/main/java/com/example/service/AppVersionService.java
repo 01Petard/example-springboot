@@ -1,7 +1,7 @@
 package com.example.service;
 
-import com.example.model.entity.AppUpgradeDO;
-import com.example.model.response.AppUpgradeResp;
+import com.example.model.internal.entity.AppUpgradeDO;
+import com.example.model.internal.response.AppUpgradeResp;
 
 import java.util.List;
 

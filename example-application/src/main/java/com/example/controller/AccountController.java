@@ -5,7 +5,7 @@ import cn.hutool.core.text.CharSequenceUtil;
 import com.example.context.UserContext;
 import com.example.context.UserContextHolder;
 import com.example.enums.GenderEnum;
-import com.example.model.response.UserInfoResp;
+import com.example.model.internal.response.UserInfoResp;
 import com.example.utils.BizUtils;
 import com.example.utils.LocaleMessageUtils;
 import io.swagger.v3.oas.annotations.Operation;
