@@ -40,19 +40,18 @@ import java.util.List;
  * @since 2025/04/01
  */
 @Tag(name = "公共 API")
-@Log(module = "公共API")
+@Log(ignore = true)
 @Slf4j
 @Validated
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/common")
+@SaIgnore
 public class CommonController {
 
     private final AppVersionService appVersionService;
     private final AppUpgradeMapper appUpgradeMapper;
 
-    @Log(ignore = true)
-    @SaIgnore
     @Operation(summary = "获取设备的升级策略", description = "检查设备的app和前端是否需要升级，返回升级策略")
     @GetMapping("/app/upgrade")
     public AppUpgradeResp appUpgrade() {
@@ -63,8 +62,6 @@ public class CommonController {
     }
 
 
-    @Log(ignore = true)
-    @SaIgnore
     @Operation(summary = "指定设备下发升级策略", description = "指定设备下发APP和/或前端升级策略")
     @PostMapping("/app/upgrade/issue")
     public R issueAppUpgrade(@Validated @RequestBody IssueAppUpgradeReq req) {
@@ -83,8 +80,6 @@ public class CommonController {
 
     private final GuideVideoMapper guideVideoMapper;
 
-    @Log(ignore = true)
-    @SaIgnore
     @Operation(summary = "获取帮助中心的视频", description = "获取帮助中心的视频")
     @GetMapping("/app/guide")
     public List<GuideVideoResp> getGuideVideo() {
@@ -111,8 +106,6 @@ public class CommonController {
 
     private final NetService netService;
 
-    @Log(ignore = true)
-    @SaIgnore
     @Operation(summary = "测试下载速度", description = "测试下载速度")
     @GetMapping("/speedtest/download")
     public void download(@RequestParam(name = "sizeMB", defaultValue = "10") int sizeMB,
@@ -121,8 +114,6 @@ public class CommonController {
         netService.downloadSpeedTest(sizeMB, response);
     }
 
-    @Log(ignore = true)
-    @SaIgnore
     @Operation(summary = "测试上传速度", description = "测试上传速度，前端上传文件后返回上传速率信息")
     @PostMapping("/speedtest/upload")
     public UploadSpeedTestResp uploadSpeedTest(

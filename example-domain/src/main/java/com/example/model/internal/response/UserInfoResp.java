@@ -21,18 +21,6 @@ public class UserInfoResp {
     private Long id;
 
     /**
-     * accessCode
-     */
-    @Schema(description = "拍摄号", example = "kdklskk")
-    private String accessCode;
-
-    /**
-     * pCode
-     */
-    @Schema(description = "拍摄号pcode", example = "kdklskk")
-    private String pCode;
-
-    /**
      * 用户名
      */
     @Schema(description = "用户名", example = "zhangsan")

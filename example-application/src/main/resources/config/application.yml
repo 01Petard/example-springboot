@@ -295,9 +295,8 @@ auth:
   ## 密码配置
   password:
     excludes:
-      - /api/account/launch
+      - /api/account/login
       - /api/account/logout
-      - /api/device/config
 
 --- ### 服务器配置
 server:

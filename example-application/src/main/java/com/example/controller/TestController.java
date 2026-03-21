@@ -44,12 +44,11 @@ public class TestController {
     private static final DateTimeFormatter LOCAL_TIME_FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
     private static final ZoneId DEFAULT_ZONE = ZoneId.of("Asia/Shanghai");
 
-    @Log(module = "测试模块", value = "进行系统的心跳监测")
     @Operation(summary = "测试模块", description = "进行系统的心跳监测")
     @GetMapping("/heart")
     @NoRepeatRequest(lockTime = 5, limitType = NoRepeatRequest.Type.IP)
     public Map<String, Serializable> hello() {
-        log.info("Received /hello request on port {}", port);
+        log.info("Received request on port {}", port);
 
         String springBootVersion = SpringBootVersion.getVersion();
         String jdkVersion = System.getProperty("java.version");

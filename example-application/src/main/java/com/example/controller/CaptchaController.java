@@ -38,11 +38,11 @@ import java.time.LocalDateTime;
  * @since 2022/12/11 14:00
  */
 @Tag(name = "验证码 API")
+@Log(ignore = true)
 @Validated
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/captcha")
-@Log(ignore = true)
 @SaIgnore
 public class CaptchaController {
 
