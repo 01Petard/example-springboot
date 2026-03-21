@@ -7,7 +7,7 @@ import top.continew.starter.core.enums.BaseEnum;
 /**
  * 计费模式 (原始来源眼底系统)
  *
- * @author zhaoweikang0818@airdoc.com
+ * @author zexiao.huang
  * @since 2025/04/08
  */
 @Getter

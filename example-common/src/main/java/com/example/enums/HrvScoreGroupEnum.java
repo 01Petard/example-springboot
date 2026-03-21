@@ -9,7 +9,7 @@ import java.util.List;
 /**
  * hrv分值类指标分组
  *
- * @author zhaoweikang0818@airdoc.com
+ * @author zexiao.huang
  * @since 2025/08/13
  */
 @Getter

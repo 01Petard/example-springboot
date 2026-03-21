@@ -12,7 +12,7 @@ import java.util.Locale;
 /**
  * 本地语言
  *
- * @author zhaoweikang0818@airdoc.com
+ * @author zexiao.huang
  * @since 2023/02/01
  */
 @Component

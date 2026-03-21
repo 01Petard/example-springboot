@@ -11,7 +11,7 @@ import java.io.Serializable;
 /**
  * app版本升级 响应
  *
- * @author zhaoweikang0818@airdoc.com
+ * @author zexiao.huang
  * @since 2025/04/12
  */
 @Data

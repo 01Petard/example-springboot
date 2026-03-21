@@ -8,7 +8,7 @@ import java.util.List;
 /**
  * 应用版本服务接口
  *
- * @author zhaoweikang0818@airdoc.com
+ * @author zexiao.huang
  * @since 2025/04/12
  */
 public interface AppVersionService {

@@ -10,7 +10,7 @@ import java.time.LocalDateTime;
 /**
  * 应用升级表
  *
- * @author zhaoweikang0818@airdoc.com
+ * @author zexiao.huang
  * @since 2025/04/12
  */
 @Data

@@ -6,7 +6,7 @@ import lombok.Getter;
  * 任务类型枚举
  * 用于标识不同类型的异步任务
  *
- * @author zhaoweikang0818@airdoc.com
+ * @author zexiao.huang
  * @since 2025/11/04
  */
 @Getter

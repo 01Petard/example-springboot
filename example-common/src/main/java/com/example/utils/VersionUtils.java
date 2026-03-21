@@ -5,7 +5,7 @@ import java.util.Optional;
 /**
  * 版本比较效验和比较
  *
- * @author zhaoweikang0818@airdoc.com
+ * @author zexiao.huang
  * @since  2023/08/24
  */
 public class VersionUtils {

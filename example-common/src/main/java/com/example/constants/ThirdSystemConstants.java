@@ -3,7 +3,7 @@ package com.example.constants;
 /**
  * 三方业务系统的常量
  *
- * @author zhaoweikang0818@airdoc.com
+ * @author zexiao.huang
  * @since 2025/04/16
  */
 public class ThirdSystemConstants {

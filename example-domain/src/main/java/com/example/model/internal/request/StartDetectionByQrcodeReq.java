@@ -8,7 +8,7 @@ import java.io.Serial;
 /**
  * 二维码启动检测参数
  *
- * @author zhaoweikang0818@airdoc.com
+ * @author zexiao.huang
  * @since 2025/04/01
  */
 @Data

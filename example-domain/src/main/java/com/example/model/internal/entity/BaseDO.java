@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 /**
  * 实体类基类
  *
- * @author zhaoweikang0818@airdoc.com
+ * @author zexiao.huang
  * @since 2025/1/12 23:00
  */
 @Data

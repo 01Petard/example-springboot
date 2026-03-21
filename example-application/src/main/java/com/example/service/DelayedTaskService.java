@@ -5,7 +5,7 @@ import java.util.concurrent.TimeUnit;
 /**
  * 延时任务 服务接口
  *
- * @author zhaoweikang0818@airdoc.com
+ * @author zexiao.huang
  * @since 2025/04/14
  */
 public interface DelayedTaskService {

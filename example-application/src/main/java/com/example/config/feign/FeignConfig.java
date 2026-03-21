@@ -7,7 +7,7 @@ import org.springframework.context.annotation.Configuration;
 /**
  * Feign 请求
  *
- * @author  zhaoweikang0818@airdoc.com
+ * @author  zexiao.huang
  * @since  2025/04/06
  */
 @Configuration

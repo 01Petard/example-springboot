@@ -16,7 +16,7 @@ import java.util.List;
 /**
  * 启动模式类型枚举
  *
- * @author zhaoweikang0818@airdoc.com
+ * @author zexiao.huang
  * @since 2025/04/01
  */
 @Getter

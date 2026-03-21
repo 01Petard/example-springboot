@@ -10,7 +10,7 @@ import java.io.Serializable;
 /**
  * 通用参数上下文
  *
- * @author zhaoweikang0818@airdoc.com
+ * @author zexiao.huang
  * @since 2025/04/05
  */
 @Data

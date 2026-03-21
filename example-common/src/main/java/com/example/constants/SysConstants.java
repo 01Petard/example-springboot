@@ -5,7 +5,7 @@ import java.util.Set;
 /**
  * 系统相关常量
  *
- * @author zhaoweikang0818@airdoc.com
+ * @author zexiao.huang
  * @since 2025/04/10
  */
 public class SysConstants {

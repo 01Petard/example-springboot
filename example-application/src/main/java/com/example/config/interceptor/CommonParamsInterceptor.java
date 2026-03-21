@@ -27,7 +27,7 @@ import java.util.UUID;
 /**
  * 获取公共参数拦截器
  *
- * @author zhaoweikang0818@airdoc.com
+ * @author zexiao.huang
  * @since 2025/04/05
  */
 @Component

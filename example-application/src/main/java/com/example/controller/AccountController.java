@@ -25,7 +25,7 @@ import top.continew.starter.log.annotation.Log;
 /**
  * 账号
  *
- * @author zhaoweikang0818@airdoc.com
+ * @author zexiao.huang
  * @since 2025/04/01
  */
 @Tag(name = "账号 API")

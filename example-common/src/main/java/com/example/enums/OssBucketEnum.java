@@ -7,7 +7,7 @@ import top.continew.starter.core.enums.BaseEnum;
 /**
  * 对象存储
  *
- * @Author: zhaoweikang0818@airdoc.com
+ * @Author: zexiao.huang
  * @Date: 2023/08/15
  */
 @Getter

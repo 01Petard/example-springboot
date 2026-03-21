@@ -9,7 +9,7 @@ import org.springframework.context.annotation.Configuration;
 /**
  * 阿里云oss配置
  *
- * @author zhaoweikang0818@airdoc.com
+ * @author zexiao.huang
  * @since 2025/04/02
  */
 @Configuration

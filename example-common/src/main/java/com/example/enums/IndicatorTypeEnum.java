@@ -5,7 +5,7 @@ import lombok.Getter;
 /**
  * Demo class
  *
- * @author zhaoweikang0818@airdoc.com
+ * @author zexiao.huang
  * @since 2025/12/05
  */
 @Getter

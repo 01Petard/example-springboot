@@ -15,7 +15,7 @@ import java.time.LocalDate;
 /**
  * 表单启动检测参数
  *
- * @author zhaoweikang0818@airdoc.com
+ * @author zexiao.huang
  * @since 2025/04/01
  */
 @Data
@@ -62,7 +62,7 @@ public class StartDetectionByManualReq extends StartDetectionReq {
     /**
      * 邮箱
      */
-    @Schema(description = "邮箱", example = "zhaoweikang0818@airdoc.com")
+    @Schema(description = "邮箱", example = "1520394133@qq.com")
     @Email(message = "邮箱格式不正确")
     private String email;
 

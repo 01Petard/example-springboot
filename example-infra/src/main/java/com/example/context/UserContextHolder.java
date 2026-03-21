@@ -7,7 +7,7 @@ import top.continew.starter.core.util.ExceptionUtils;
 /**
  * 用户上下文 Holder
  *
- * @author zhaoweikang0818@airdoc.com
+ * @author zexiao.huang
  * @since 2025/04/01
  */
 public class UserContextHolder {
