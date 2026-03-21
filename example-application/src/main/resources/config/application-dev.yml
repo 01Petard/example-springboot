@@ -133,19 +133,18 @@ continew-starter:
 
 --- ### 邮件配置
 # 配置文件方式和 [邮件配置] 功能可任选其一方式使用，实际开发时请注释或删除另一方
-spring.mail:
-  host: smtp.sina.com
-  port: 587
-  username: 1520394133@sina.com
-  password: 66778899
-  protocol: smtp
-  properties:
-    mail:
-      smtp:
-        auth: true
-        starttls:
-          enable: true
-          required: true
+spring:
+  mail:
+    host: smtp.qq.com
+    port: 465
+    username: 1520394133@qq.com
+    password: huxaevnmvvdyiaea
+    properties:
+      mail:
+        smtp:
+          auth: true
+          ssl:
+            enable: true
 
 faceplus:
   api_key: rMklkJH_cT7FH4F6666666

@@ -13,26 +13,17 @@
 <body tabindex="0">
 <div style="background-color: #ECECEC; padding: 25px;">
     <div style="margin: 0 auto; text-align: left; position: relative; border-radius: 5px; border-collapse: collapse; box-shadow: rgb(153, 153, 153) 0px 0px 5px; background: #fff; font-family: 微软雅黑, 黑体, sans-serif; font-size: 14px; line-height: 1.5;">
-        <div style="height: 29px; line-height: 25px; padding: 15px 30px; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #307AF2; background: #00308f; border-radius: 5px 5px 0 0;">
-            <div style="font-size: 24px; font-weight: bolder; color: #fff; display: inline-flex; align-items: center;">
-                <a href="${siteUrl}">
-                    <img src="https://img3.airdoc.com/staticResources/ikang/icon/header-logo-icon2-black.svg"
-                         alt="${siteTitle}" style="vertical-align: middle;">
-                </a>
-                <a href="${siteUrl}" style="margin-left: 4px; text-decoration: none; color: #fff;">${siteTitle}</a>
-            </div>
-        </div>
         <div style="word-break: break-word;">
             <div style="border-radius: 5px; padding: 25px 30px 11px; background-color: #fff; opacity: 0.8;">
                 <h2 style="margin: 5px 0; font-size: 18px; line-height: 22px; color: #333;">亲爱的用户：</h2>
                 <p>
-                    您好！感谢您使用 <a href="${siteUrl}" style="color: #333;">${siteTitle}</a>，本次请求的验证码为：<span
+                    您好！感谢您使用本服务，本次请求的验证码为：<span
                             style="font-size: 16px; color: #ff8c00;">${captcha}</span>，请在 ${expiration} 分钟内使用此验证码完成验证。
                 </p>
                 <br>
-                <h2 style="margin: 5px 0; font-size: 18px; line-height: 22px; color: #333;">Dear user:</h2>
+                <h2 style="margin: 5px 0; font-size: 18px; line-height: 22px; color: #333;">Dear Customer:</h2>
                 <p>
-                    Hello! Thanks for using ${siteTitle}, The verification code for this request is:&nbsp;<span
+                    Hello! Thanks for using this service, the verification code for this request is:&nbsp;<span
                             style="font-size: 16px; color: #ff8c00;">${captcha}</span>, please use this verification
                     code to complete the verification within ${expiration} minutes.
                 </p>

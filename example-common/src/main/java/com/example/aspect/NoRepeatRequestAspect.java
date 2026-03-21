@@ -53,8 +53,9 @@ public class NoRepeatRequestAspect {
         String uniqueKeyPart = generateUniqueKey(annotation, request);
 
         // 构建最终 key
-        String lockKey = "no_repeat_request:" + businessValue + "::" + uniqueKeyPart;
+        String lockKey = "REPEAT_REQUEST_LOCK:" + businessValue + ":" + uniqueKeyPart;
 
+        // 加锁时间
         int lockTime = annotation.lockTime();
 
         // 尝试加锁
@@ -65,6 +66,7 @@ public class NoRepeatRequestAspect {
             // 执行业务逻辑
             return pjp.proceed();
         } else {
+            log.warn("重复请求，已被拦截，锁名={}", lockKey);
             throw new BadRequestException("请勿重复操作");
         }
     }

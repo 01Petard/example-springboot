@@ -17,6 +17,7 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -141,7 +142,7 @@ public class LoggingAspect {
 
         String callChain = buildCallChain();
 
-        log.info("[] <<< 请求结束: 状态码: {}, 耗时 {} ms, 调用链: {}\n",
+        log.info("[] <<< 请求结束: 状态码: {}, 耗时 {} ms, 调用链: {}",
                 status,
                 elapsed,
                 callChain
@@ -163,30 +164,45 @@ public class LoggingAspect {
         String callChain = buildCallChain();
         String errorLocation = getFirstAppStackTraceElement(ex);
 
-        log.info("[] <<< 请求异常: 状态码: {}, 耗时 {} ms, 异常: {}: {}, 位置: {}, 调用链: {}\n",
+        log.error("[] <<< 请求异常: 状态码: {}, 耗时 {} ms, 调用链: {}, 异常原因: {}: {}, 异常位置: {}",
                 status,
                 elapsed,
-                ex.getClass().getSimpleName(),
-                ex.getMessage(),
-                errorLocation,
-                callChain
+                callChain,
+                ex.getClass().getSimpleName(), ex.getMessage(),
+                errorLocation
         );
     }
 
 
-    private final static String LOG_CAPTURED_PACKAGE_NAME = "com.sunny.mould.mes";
+    private final static String LOG_CAPTURED_PACKAGE_NAME = "com.";
 
     /**
      * 构建调用链（Controller -> Service -> Impl）
      */
     private String buildCallChain() {
         StackTraceElement[] stackTrace = Thread.currentThread().getStackTrace();
-        return java.util.Arrays.stream(stackTrace)
-                .filter(el -> el.getClassName().startsWith(LOG_CAPTURED_PACKAGE_NAME))
+
+        return Arrays.stream(stackTrace)
+                .filter(el -> el.getClassName().startsWith("com."))
                 .filter(el -> !el.getClassName().contains(this.getClass().getName()))
-                .map(el -> "[" + el.getClassName().replace(LOG_CAPTURED_PACKAGE_NAME + ".", "") + " - " + el.getMethodName() + "]")
+                .map(el -> {
+                    String className = el.getClassName();
+
+                    // 去掉代理类后缀（$$SpringCGLIB$$）
+                    int proxyIndex = className.indexOf("$$");
+                    if (proxyIndex != -1) {
+                        className = className.substring(0, proxyIndex);
+                    }
+
+                    // 只保留类名（去包）
+                    int lastDot = className.lastIndexOf(".");
+                    if (lastDot != -1) {
+                        className = className.substring(lastDot + 1);
+                    }
+
+                    return "[" + className + "::" + el.getMethodName() + "()]";
+                })
                 .distinct()
-                // 控制链路层级
                 .limit(10)
                 .collect(Collectors.joining(" -> "));
     }
